@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CanvasHub Team Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="canvas-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#workspace" aria-label="CanvasHub home">
+      <span class="brand-mark"></span>
+      <span>CanvasHub</span>
+    </a>
+
+    <nav class="section-nav" aria-label="Workspace sections" role="tablist">
+      <button class="tab-button active" id="libraryTab" type="button" role="tab" aria-selected="true" aria-controls="library" data-tab-target="library">Library</button>
+      <button class="tab-button" id="goalsTab" type="button" role="tab" aria-selected="false" aria-controls="goals" data-tab-target="goals">Goals</button>
+      <button class="tab-button" id="sharingTab" type="button" role="tab" aria-selected="false" aria-controls="sharing" data-tab-target="sharing">Share</button>
+    </nav>
+
+    <button class="ghost-button" id="resetDemoButton" type="button">Reset demo</button>
+  </header>
+
+  <main id="workspace">
+    <section class="workspace-hero" aria-labelledby="workspaceTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Team canvas</p>
+        <h1 id="workspaceTitle">Work, gathered.</h1>
+        <p>Store, plan, and share from one calm workspace.</p>
+      </div>
+
+      <div class="snapshot-panel" aria-label="Workspace snapshot">
+        <div>
+          <span class="metric-label">Materials</span>
+          <strong id="materialCount">0</strong>
+        </div>
+        <div>
+          <span class="metric-label">Open goals</span>
+          <strong id="goalCount">0</strong>
+        </div>
+        <div>
+          <span class="metric-label">Shared</span>
+          <strong id="sharedCount">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace-grid" aria-label="CanvasHub app sections">
+      <article class="workspace-section library-section active" id="library" role="tabpanel" aria-labelledby="libraryTab" tabindex="0">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">1. Store</p>
+            <h2>Material Library</h2>
+          </div>
+          <select id="libraryFilter" aria-label="Filter library items">
+            <option value="all">All items</option>
+            <option value="Email">Emails</option>
+            <option value="Note">Notes</option>
+            <option value="Screenshot">Screenshots</option>
+            <option value="Presentation">Presentations</option>
+            <option value="Spreadsheet">Spreadsheets</option>
+          </select>
+        </div>
+
+        <form class="input-panel" id="materialForm">
+          <label>
+            Type
+            <select id="materialType" required>
+              <option>Email</option>
+              <option>Note</option>
+              <option>Screenshot</option>
+              <option>Presentation</option>
+              <option>Spreadsheet</option>
+            </select>
+          </label>
+
+          <label>
+            Title
+            <input id="materialTitle" type="text" placeholder="Quarterly planning notes" required>
+          </label>
+
+          <label>
+            Details
+            <textarea id="materialDetails" rows="3" placeholder="Paste a summary, links, decisions, or reminders."></textarea>
+          </label>
+
+          <label class="file-field">
+            Attachment
+            <input id="materialFile" type="file" accept="image/*,.pdf,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.doc,.docx">
+          </label>
+
+          <button class="primary-button" type="submit">Add material</button>
+        </form>
+
+        <div class="item-list" id="materialList" aria-live="polite"></div>
+      </article>
+
+      <article class="workspace-section goals-section" id="goals" role="tabpanel" aria-labelledby="goalsTab" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">2. Plan</p>
+            <h2>Ideas and Goals</h2>
+          </div>
+          <button class="ghost-button" id="clearDoneGoals" type="button">Clear done</button>
+        </div>
+
+        <form class="input-panel compact-form" id="goalForm">
+          <label>
+            Goal
+            <input id="goalTitle" type="text" placeholder="Prepare onboarding deck" required>
+          </label>
+
+          <label>
+            Owner
+            <select id="goalOwner"></select>
+          </label>
+
+          <button class="primary-button" type="submit">Add goal</button>
+        </form>
+
+        <div class="goal-board" id="goalBoard" aria-live="polite"></div>
+      </article>
+
+      <article class="workspace-section sharing-section" id="sharing" role="tabpanel" aria-labelledby="sharingTab" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">3. Share</p>
+            <h2>Team Sharing</h2>
+          </div>
+          <button class="ghost-button" id="addPersonButton" type="button">Add person</button>
+        </div>
+
+        <form class="input-panel" id="shareForm">
+          <label>
+            Material
+            <select id="shareMaterial" required></select>
+          </label>
+
+          <fieldset>
+            <legend>Colleagues</legend>
+            <div class="people-grid" id="peopleGrid"></div>
+          </fieldset>
+
+          <label>
+            Message
+            <textarea id="shareMessage" rows="3" placeholder="Add context before sharing."></textarea>
+          </label>
+
+          <button class="primary-button" type="submit">Create share packet</button>
+        </form>
+
+        <div class="share-feed" id="shareFeed" aria-live="polite"></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="personDialog" aria-labelledby="personDialogTitle">
+    <form method="dialog" class="dialog-card" id="personForm">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">New collaborator</p>
+          <h2 id="personDialogTitle">Add a teammate</h2>
+        </div>
+      </div>
+
+      <label>
+        Name
+        <input id="personName" type="text" placeholder="Jordan Lee" required>
+      </label>
+
+      <label>
+        Role
+        <input id="personRole" type="text" placeholder="Project lead" required>
+      </label>
+
+      <div class="dialog-actions">
+        <button class="ghost-button" value="cancel" type="button" id="cancelPersonButton">Cancel</button>
+        <button class="primary-button" value="default" type="submit">Add person</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="emptyStateTemplate">
+    <div class="empty-state">
+      <span></span>
+      <p></p>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
